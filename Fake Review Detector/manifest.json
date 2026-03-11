@@ -1,0 +1,44 @@
+{
+    "name": "Fake Review Detector",
+    "description": "Detection of fake reviews with the help of artificial intelligence",
+    "version": "1.0",
+    "manifest_version": 3,
+    "action":{
+        "default_popup": "popup/popup.html",
+        "default_icon": "images/icon.png"
+    },
+
+    "permissions": ["activeTab", "scripting", "storage", "alarms"],
+    "host_permissions": ["<all_urls>", "http://localhost:3000/*"],
+    "content_scripts": [
+      {
+        "matches": ["*://*.emag.ro/*", "*://*.amazon.com/*", "*://*.altex.ro/*", "*://*.ebay.com/*", "*://*.etsy.com/*"],
+        "js": ["scripts/content.js"],
+        "type": "module"
+      }
+    ],
+
+
+    "background": {
+      "service_worker": "background.js",
+      "type": "module"
+    },
+    "web_accessible_resources": [
+      {
+        "resources": ["utils/emag.js", "utils/amazon.js", "utils/altex.js", "utils/ebay.js", "utils/etsy.js"],
+        "matches": ["<all_urls>"]
+      }
+    ],
+    "commands": {
+      "_execute_action": {
+        "suggested_key": {
+          "default": "Ctrl+B",
+          "mac": "Command+B"
+        }
+      }
+    },
+    "minimum_chrome_version": "102",
+    "omnibox": {
+      "keyword": "api"
+    }  
+}

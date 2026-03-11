@@ -1,0 +1,4 @@
+.venv/
+.idea/
+app/data/
+app/new_data/
